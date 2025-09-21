@@ -1,0 +1,29 @@
+.# Compiler and Flags
+CC = gcc
+CFLAGS = -Wall -g
+
+# Target
+TARGET = vsfsck
+
+# Object Files
+OBJECTS = vsfsck.o fs_utils.o
+
+# Default Target
+all: $(TARGET)
+
+
+$(TARGET): $(OBJECTS)
+	$(CC) -o $(TARGET) $(OBJECTS)
+
+# Compile vsfsck.c into vsfsck.o
+vsfsck.o: vsfsck.c fs_utils.h
+	$(CC) $(CFLAGS) -c vsfsck.c
+
+# Compile fs_utils.c into fs_utils.o
+fs_utils.o: fs_utils.c fs_utils.h
+	$(CC) $(CFLAGS) -c fs_utils.c
+
+# Clean up object files and executable
+clean:
+	rm -f *.o $(TARGET)
+
